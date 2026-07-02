@@ -1,0 +1,575 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#f0f2f8;color:#1a1a2e;font-size:14px;line-height:1.6;min-height:100vh}
+
+.hero{background:linear-gradient(135deg,#1e3a5f 0%,#2d6a9f 50%,#1a8c6e 100%);padding:2rem 1.5rem 3.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:rgba(255,255,255,.06);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-60px;left:20%;width:280px;height:280px;background:rgba(255,255,255,.04);border-radius:50%}
+.hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.5px;text-transform:uppercase;margin-bottom:1rem}
+.hero h1{font-size:26px;font-weight:600;color:#fff;margin-bottom:6px;line-height:1.3}
+.hero p{font-size:13px;color:rgba(255,255,255,.7);max-width:420px}
+.hero-stats{display:flex;gap:1.5rem;margin-top:1.5rem}
+.hero-stat{text-align:center}
+.hero-stat-num{font-size:22px;font-weight:600;color:#fff}
+.hero-stat-lbl{font-size:10px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px}
+
+.wrap{max-width:860px;margin:-2rem auto 0;padding:0 1rem 2rem;position:relative;z-index:2}
+
+.tabs-wrap{background:#fff;border-radius:14px;padding:4px;display:flex;gap:3px;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tab-btn{flex:1;padding:9px 8px;border:none;background:transparent;border-radius:10px;cursor:pointer;font-size:12px;font-weight:500;color:#6b7280;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:5px;font-family:'Inter',system-ui,sans-serif}
+.tab-btn.active{background:linear-gradient(135deg,#1e3a5f,#2d6a9f);color:#fff;box-shadow:0 2px 8px rgba(30,58,95,.3)}
+.tab-btn i{font-size:14px}
+
+.card{background:#fff;border-radius:14px;padding:1.25rem;margin-bottom:1rem;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card-title{font-size:16px;font-weight:600;color:#1a1a2e;margin-bottom:3px}
+.card-sub{font-size:12px;color:#9ca3af;margin-bottom:1.25rem}
+
+.field-group{margin-bottom:14px}
+.field-label{display:block;font-size:12px;font-weight:500;color:#374151;margin-bottom:5px}
+.req{color:#ef4444}
+.opt{color:#9ca3af;font-weight:400}
+.field-input{width:100%;border:1.5px solid #e5e7eb;border-radius:9px;padding:10px 13px;font-size:13px;background:#fafafa;color:#1a1a2e;outline:none;transition:all .18s;font-family:'Inter',system-ui,sans-serif}
+.field-input:focus{border-color:#2d6a9f;background:#fff;box-shadow:0 0 0 3px rgba(45,106,159,.1)}
+textarea.field-input{resize:vertical;min-height:80px}
+select.field-input{cursor:pointer}
+
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:9px;border:none;cursor:pointer;font-size:13px;font-weight:600;transition:all .18s;font-family:'Inter',system-ui,sans-serif}
+.btn-primary{background:linear-gradient(135deg,#1e3a5f,#2d6a9f);color:#fff;box-shadow:0 2px 8px rgba(30,58,95,.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(30,58,95,.4)}
+.btn-primary:active{transform:translateY(0)}
+.btn-success{background:linear-gradient(135deg,#0f6e56,#1d9e75);color:#fff;box-shadow:0 2px 8px rgba(15,110,86,.3)}
+.btn-success:hover{transform:translateY(-1px)}
+.btn-outline{background:#fff;border:1.5px solid #e5e7eb;color:#374151}
+.btn-outline:hover{border-color:#9ca3af;background:#f9fafb}
+.btn-danger{background:#fff;border:1.5px solid #fee2e2;color:#dc2626}
+.btn-danger:hover{background:#fef2f2}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1rem}
+.stat-card{border-radius:12px;padding:1rem;text-align:center;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:-15px;right:-15px;width:60px;height:60px;border-radius:50%;opacity:.12}
+.stat-blue{background:linear-gradient(135deg,#dbeafe,#eff6ff)}
+.stat-blue::before{background:#1d4ed8}
+.stat-blue .s-num{color:#1e40af}
+.stat-blue .s-icon{color:#3b82f6}
+.stat-green{background:linear-gradient(135deg,#d1fae5,#ecfdf5)}
+.stat-green::before{background:#065f46}
+.stat-green .s-num{color:#065f46}
+.stat-green .s-icon{color:#10b981}
+.stat-amber{background:linear-gradient(135deg,#fef3c7,#fffbeb)}
+.stat-amber::before{background:#92400e}
+.stat-amber .s-num{color:#92400e}
+.stat-amber .s-icon{color:#f59e0b}
+.stat-purple{background:linear-gradient(135deg,#ede9fe,#f5f3ff)}
+.stat-purple::before{background:#4c1d95}
+.stat-purple .s-num{color:#4c1d95}
+.stat-purple .s-icon{color:#8b5cf6}
+.s-icon{font-size:20px;display:block;margin-bottom:6px}
+.s-num{font-size:30px;font-weight:700;line-height:1;margin-bottom:4px}
+.s-lbl{font-size:11px;color:#6b7280;font-weight:500}
+
+.rate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:1rem}
+.rate-card{background:#fff;border-radius:12px;padding:1.1rem;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.rate-label{font-size:11px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.rate-num{font-size:36px;font-weight:700;line-height:1;margin-bottom:8px}
+.rate-green{color:#065f46}
+.rate-amber{color:#92400e}
+.prog{height:7px;background:#f3f4f6;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.prog-green{background:linear-gradient(90deg,#10b981,#34d399)}
+.prog-amber{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+.rate-sub{font-size:11px;color:#9ca3af;margin-top:5px}
+
+.table-wrap{overflow-x:auto;margin-top:1rem}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
+th{text-align:left;padding:9px 10px;border-bottom:2px solid #f3f4f6;font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.6px}
+td{padding:10px 10px;border-bottom:1px solid #f9fafb;vertical-align:middle}
+tr:hover td{background:#fafafa}
+tr:last-child td{border:none}
+
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#1e3a5f,#2d6a9f);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.lead-name{font-weight:600;color:#1a1a2e;font-size:13px}
+.lead-phone{font-size:11px;color:#9ca3af}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.3px}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.8}
+.b-sent{background:#dbeafe;color:#1d4ed8}
+.b-opened{background:#d1fae5;color:#065f46}
+.b-clicked{background:#fef3c7;color:#92400e}
+.b-pending{background:#f3f4f6;color:#6b7280}
+
+.email-box{background:linear-gradient(135deg,#f8faff,#f0f7ff);border:1.5px solid #dbeafe;border-radius:12px;padding:1.25rem;margin-top:1rem;font-size:13px;line-height:1.9;color:#374151}
+.email-box strong{color:#1a1a2e}
+.email-link{color:#1d4ed8;text-decoration:underline;cursor:pointer;font-weight:500}
+.email-footer{margin-top:1rem;padding-top:.75rem;border-top:1px solid #dbeafe;font-size:11px;color:#9ca3af}
+
+.ep-status-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1rem}
+.ep-stat{background:#f9fafb;border:1.5px solid #f3f4f6;border-radius:10px;padding:.75rem;text-align:center}
+.ep-stat-val{font-size:18px;margin-bottom:2px}
+.ep-stat-lbl{font-size:10px;color:#9ca3af;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+
+.chart-section{margin-top:.5rem}
+.chart-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.chart-lbl{min-width:56px;font-size:11px;font-weight:600;color:#6b7280;text-align:right}
+.chart-outer{flex:1;height:20px;background:#f3f4f6;border-radius:6px;overflow:hidden}
+.chart-inner{height:100%;border-radius:6px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.chart-val{min-width:28px;font-size:12px;font-weight:700;color:#1a1a2e}
+
+.activity-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #f9fafb}
+.activity-item:last-child{border:none}
+.act-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.act-blue{background:#dbeafe;color:#1d4ed8}
+.act-green{background:#d1fae5;color:#065f46}
+.act-amber{background:#fef3c7;color:#92400e}
+.act-msg{font-size:12px;color:#374151;font-weight:500}
+.act-time{font-size:10px;color:#9ca3af;margin-top:2px}
+
+.empty-state{text-align:center;padding:2.5rem 1rem}
+.empty-icon{width:52px;height:52px;background:#f3f4f6;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:22px;color:#9ca3af}
+.empty-title{font-size:14px;font-weight:600;color:#374151;margin-bottom:4px}
+.empty-sub{font-size:12px;color:#9ca3af}
+
+.err-msg{font-size:12px;color:#dc2626;margin-top:8px;display:none}
+
+.divider{height:1px;background:#f3f4f6;margin:1rem 0}
+
+.toast-wrap{position:fixed;bottom:1.25rem;right:1.25rem;z-index:999;pointer-events:none;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.toast{background:#1a1a2e;color:#fff;padding:11px 16px;border-radius:10px;font-size:12px;font-weight:500;opacity:0;transform:translateY(10px) scale(.96);transition:all .22s;max-width:260px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translateY(0) scale(1)}
+.toast.err{background:#dc2626}
+.toast.ok{background:#065f46}
+
+.section-hd{font-size:11px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+.config-banner{background:linear-gradient(135deg,#fef3c7,#fffbeb);border:1.5px solid #fcd34d;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem;display:flex;align-items:flex-start;gap:10px}
+.config-banner i{color:#f59e0b;font-size:20px;flex-shrink:0;margin-top:2px}
+.config-banner-text{flex:1}
+.config-banner-title{font-size:13px;font-weight:700;color:#92400e;margin-bottom:2px}
+.config-banner-sub{font-size:12px;color:#92400e;opacity:.8}
+.sending-overlay{position:fixed;inset:0;background:rgba(255,255,255,.7);backdrop-filter:blur(3px);z-index:998;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.sending-overlay.show{display:flex}
+.sending-spinner{width:40px;height:40px;border:3px solid #dbeafe;border-top-color:#2d6a9f;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sending-label{font-size:13px;font-weight:600;color:#1e3a5f}
+</style>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><i class="ti ti-rocket" aria-hidden="true"></i> Lead management system</div>
+    <h1>Turn visitors into customers</h1>
+    <p>Capture leads, send personalized follow-ups, and track every open and click — all in one place.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num" id="hs-leads">0</div><div class="hero-stat-lbl">Leads</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" id="hs-rate">0%</div><div class="hero-stat-lbl">Open rate</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" id="hs-click">0%</div><div class="hero-stat-lbl">Click rate</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="tabs-wrap">
+    <button class="tab-btn active" id="nav-form" onclick="showTab('form')"><i class="ti ti-user-plus"></i> Capture lead</button>
+    <button class="tab-btn" id="nav-leads" onclick="showTab('leads')"><i class="ti ti-database"></i> All leads</button>
+    <button class="tab-btn" id="nav-email" onclick="showTab('email')"><i class="ti ti-mail"></i> Email preview</button>
+    <button class="tab-btn" id="nav-dashboard" onclick="showTab('dashboard')"><i class="ti ti-chart-bar"></i> Dashboard</button>
+  </div>
+
+  <!-- SENDING OVERLAY -->
+  <div class="sending-overlay" id="sending-overlay">
+    <div class="sending-spinner"></div>
+    <div class="sending-label">Sending confirmation email…</div>
+  </div>
+
+  <!-- FORM -->
+  <div id="tab-form">
+
+    <div class="card">
+      <div class="card-title">Submit your details</div>
+      <div class="card-sub">We'll send a personalized email right after you submit.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px">
+        <div class="field-group">
+          <label class="field-label">Full name <span class="req">*</span></label>
+          <input class="field-input" type="text" id="f-name" placeholder="Rahul Sharma">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Email address <span class="req">*</span></label>
+          <input class="field-input" type="email" id="f-email" placeholder="rahul@company.com">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Phone number <span class="req">*</span></label>
+          <input class="field-input" type="tel" id="f-phone" placeholder="9876543210">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Company name <span class="opt">(optional)</span></label>
+          <input class="field-input" type="text" id="f-company" placeholder="ABC Pvt Ltd">
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Requirement / message <span class="req">*</span></label>
+        <textarea class="field-input" id="f-req" placeholder="Tell us what you need — the more detail, the better."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="submitLead()"><i class="ti ti-send" aria-hidden="true"></i> Submit lead</button>
+      </div>
+      <div class="err-msg" id="form-err"></div>
+    </div>
+  </div>
+
+  <!-- LEADS -->
+  <div id="tab-leads" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:.25rem">
+        <div>
+          <div class="card-title">All leads</div>
+          <div class="card-sub" style="margin-bottom:0">Every submission with live tracking status</div>
+        </div>
+        <button class="btn btn-danger" onclick="clearAll()" style="font-size:11px;padding:7px 13px"><i class="ti ti-trash" aria-hidden="true"></i> Clear all</button>
+      </div>
+      <div class="table-wrap" id="leads-list"></div>
+    </div>
+  </div>
+
+  <!-- EMAIL -->
+  <div id="tab-email" style="display:none">
+    <div class="card">
+      <div class="card-title">Email preview</div>
+      <div class="card-sub">The personalized email sent after form submission. Simulate engagement below.</div>
+      <div id="email-none" class="empty-state">
+        <div class="empty-icon"><i class="ti ti-mail-off" aria-hidden="true"></i></div>
+        <div class="empty-title">No leads yet</div>
+        <div class="empty-sub">Submit the form to see the email preview.</div>
+      </div>
+      <div id="email-body" style="display:none">
+        <div class="field-group" style="margin-bottom:0">
+          <label class="field-label">Select lead</label>
+          <select class="field-input" id="email-select" onchange="renderEmail()"></select>
+        </div>
+        <div class="email-box" id="email-content"></div>
+        <div class="ep-status-grid">
+          <div class="ep-stat"><div class="ep-stat-val" id="ep-status">—</div><div class="ep-stat-lbl">Email status</div></div>
+          <div class="ep-stat"><div class="ep-stat-val" id="ep-link">—</div><div class="ep-stat-lbl">Link status</div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="simulateOpen()"><i class="ti ti-eye" aria-hidden="true"></i> Simulate open</button>
+          <button class="btn btn-success" onclick="simulateClick()"><i class="ti ti-external-link" aria-hidden="true"></i> Simulate click</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="tab-dashboard" style="display:none">
+    <div class="stats-grid">
+      <div class="stat-card stat-blue">
+        <i class="ti ti-users s-icon" aria-hidden="true"></i>
+        <div class="s-num" id="d-total">0</div>
+        <div class="s-lbl">Total leads</div>
+      </div>
+      <div class="stat-card stat-green">
+        <i class="ti ti-mail s-icon" aria-hidden="true"></i>
+        <div class="s-num" id="d-sent">0</div>
+        <div class="s-lbl">Emails sent</div>
+      </div>
+      <div class="stat-card stat-amber">
+        <i class="ti ti-mail-opened s-icon" aria-hidden="true"></i>
+        <div class="s-num" id="d-opened">0</div>
+        <div class="s-lbl">Emails opened</div>
+      </div>
+      <div class="stat-card stat-purple">
+        <i class="ti ti-cursor-text s-icon" aria-hidden="true"></i>
+        <div class="s-num" id="d-clicked">0</div>
+        <div class="s-lbl">Links clicked</div>
+      </div>
+    </div>
+
+    <div class="rate-grid">
+      <div class="rate-card">
+        <div class="rate-label">Open rate</div>
+        <div class="rate-num rate-green" id="d-openrate">0%</div>
+        <div class="prog"><div class="prog-fill prog-green" id="d-openbar" style="width:0%"></div></div>
+        <div class="rate-sub" id="d-opentxt">0 of 0 emails opened</div>
+      </div>
+      <div class="rate-card">
+        <div class="rate-label">Click rate</div>
+        <div class="rate-num rate-amber" id="d-clickrate">0%</div>
+        <div class="prog"><div class="prog-fill prog-amber" id="d-clickbar" style="width:0%"></div></div>
+        <div class="rate-sub" id="d-clicktxt">0 of 0 links clicked</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-hd">Engagement breakdown</div>
+      <div class="chart-section" id="d-chart">
+        <div class="empty-state" style="padding:1.5rem">
+          <div class="empty-icon"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+          <div class="empty-sub">No data yet — submit leads and simulate engagement.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-hd">Recent activity</div>
+      <div id="d-activity">
+        <div class="empty-state" style="padding:1.5rem">
+          <div class="empty-icon"><i class="ti ti-activity" aria-hidden="true"></i></div>
+          <div class="empty-sub">No activity logged yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap"><div class="toast" id="toast"></div></div>
+
+<script>
+let leads = [], activity = [], currentTab = 'form';
+
+const EMAILJS_SERVICE_ID  = 'service_4otetsj';
+const EMAILJS_TEMPLATE_ID = 'template_a94yi4b';
+const EMAILJS_PUBLIC_KEY  = 'Eo1ZVUarN5Dv2W3Uf';
+
+async function boot() {
+  try {
+    const lr = await window.storage.get('lms_leads_v3');
+    const ar = await window.storage.get('lms_activity_v3');
+    if (lr) leads = JSON.parse(lr.value);
+    if (ar) activity = JSON.parse(ar.value);
+  } catch(e) {}
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+  updateHero();
+}
+
+function persist() {
+  try {
+    window.storage.set('lms_leads_v3', JSON.stringify(leads));
+    window.storage.set('lms_activity_v3', JSON.stringify(activity));
+  } catch(e) {}
+}
+
+function updateHero() {
+  const total = leads.length;
+  const sent = leads.filter(l=>l.emailSent).length;
+  const opened = leads.filter(l=>l.emailOpened).length;
+  const clicked = leads.filter(l=>l.linkClicked).length;
+  document.getElementById('hs-leads').textContent = total;
+  document.getElementById('hs-rate').textContent = sent ? Math.round(opened/sent*100)+'%' : '0%';
+  document.getElementById('hs-click').textContent = sent ? Math.round(clicked/sent*100)+'%' : '0%';
+}
+
+function showTab(tab) {
+  ['form','leads','email','dashboard'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===tab ? 'block' : 'none';
+    document.getElementById('nav-'+t).classList.toggle('active', t===tab);
+  });
+  currentTab = tab;
+  if (tab==='leads') renderLeads();
+  if (tab==='email') renderEmailTab();
+  if (tab==='dashboard') renderDashboard();
+}
+
+function toast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (type==='err'?' err':type==='ok'?' ok':'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+function getInitials(name) {
+  return name.split(' ').map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+}
+
+async function submitLead() {
+  const name    = document.getElementById('f-name').value.trim();
+  const email   = document.getElementById('f-email').value.trim();
+  const phone   = document.getElementById('f-phone').value.trim();
+  const company = document.getElementById('f-company').value.trim();
+  const req     = document.getElementById('f-req').value.trim();
+  const err     = document.getElementById('form-err');
+
+  if (!name||!email||!phone||!req) {
+    err.textContent = 'Fill in all required fields before submitting.';
+    err.style.display = 'block'; return;
+  }
+  if (!/\S+@\S+\.\S+/.test(email)) {
+    err.textContent = 'Enter a valid email address.';
+    err.style.display = 'block'; return;
+  }
+  err.style.display = 'none';
+
+  const trackId = 'trk_'+Math.random().toString(36).slice(2,10);
+  const lead = {
+    id:'lead_'+Date.now(), name, email, phone, company, req,
+    submittedAt:new Date().toISOString(),
+    emailSent:false, emailOpened:false, linkClicked:false, trackId
+  };
+
+  document.getElementById('sending-overlay').classList.add('show');
+  try {
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email:   email,
+      to_name:    name,
+      requirement: req,
+      company:    company || 'N/A',
+      phone:      phone,
+      track_id:   trackId
+    });
+    lead.emailSent = true;
+    leads.push(lead);
+    logActivity('New lead: '+name+' ('+email+')', 'user');
+    persist(); updateHero();
+    ['f-name','f-email','f-phone','f-company','f-req'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('sending-overlay').classList.remove('show');
+    toast('✅ Lead saved & confirmation email sent to '+email, 'ok');
+  } catch(e) {
+    document.getElementById('sending-overlay').classList.remove('show');
+    lead.emailSent = false;
+    leads.push(lead);
+    logActivity('New lead (email failed): '+name+' ('+email+')', 'user');
+    persist(); updateHero();
+    ['f-name','f-email','f-phone','f-company','f-req'].forEach(id=>document.getElementById(id).value='');
+    toast('Lead saved but email failed: '+(e.text||e.message||'Check EmailJS config'), 'err');
+  }
+}
+
+function logActivity(msg, type) {
+  activity.unshift({msg, type, ts:new Date().toISOString()});
+  if (activity.length>30) activity.length=30;
+}
+
+function renderLeads() {
+  const el = document.getElementById('leads-list');
+  if (!leads.length) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon"><i class="ti ti-users" aria-hidden="true"></i></div><div class="empty-title">No leads yet</div><div class="empty-sub">Submit the form to capture your first lead.</div></div>`;
+    return;
+  }
+  el.innerHTML = `<table>
+    <thead><tr><th>Lead</th><th>Contact</th><th>Company</th><th>Email</th><th>Link</th><th>Date</th></tr></thead>
+    <tbody>${leads.map(l=>`<tr>
+      <td><div style="display:flex;align-items:center;gap:9px">
+        <div class="avatar">${getInitials(l.name)}</div>
+        <div><div class="lead-name">${l.name}</div><div class="lead-phone">${l.phone}</div></div>
+      </div></td>
+      <td style="color:#1d4ed8;font-size:12px">${l.email}</td>
+      <td style="color:#6b7280;font-size:12px">${l.company||'—'}</td>
+      <td>${l.emailOpened?'<span class="badge b-opened">Opened</span>':'<span class="badge b-sent">Sent</span>'}</td>
+      <td>${l.linkClicked?'<span class="badge b-clicked">Clicked</span>':'<span class="badge b-pending">Pending</span>'}</td>
+      <td style="color:#9ca3af;font-size:11px">${new Date(l.submittedAt).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function renderEmailTab() {
+  if (!leads.length) {
+    document.getElementById('email-none').style.display='block';
+    document.getElementById('email-body').style.display='none'; return;
+  }
+  document.getElementById('email-none').style.display='none';
+  document.getElementById('email-body').style.display='block';
+  const sel = document.getElementById('email-select');
+  const cur = sel.value;
+  sel.innerHTML = leads.map(l=>`<option value="${l.id}">${l.name} — ${l.email}</option>`).join('');
+  if (cur && leads.find(l=>l.id===cur)) sel.value=cur;
+  renderEmail();
+}
+
+function renderEmail() {
+  const id = document.getElementById('email-select').value;
+  const l = leads.find(x=>x.id===id); if (!l) return;
+  document.getElementById('email-content').innerHTML = `
+    <p>Hi <strong>${l.name}</strong>,</p>
+    <p style="margin-top:10px">Thank you for reaching out! We've received your request and our team is already on it.</p>
+    <p style="margin-top:10px">Your requirement: <strong>"${l.req}"</strong></p>
+    <p style="margin-top:10px">While we prepare a personalized response, you can explore how we've helped companies like yours:</p>
+    <p style="margin-top:10px"><a class="email-link" onclick="simulateClick();return false;" href="#">Learn more about our services →</a></p>
+    <p style="margin-top:10px">Expect to hear from us within 24 hours.</p>
+    <p style="margin-top:10px">Warm regards,<br><strong>Team LeadTrack</strong></p>
+    <div class="email-footer">Track ID: ${l.trackId} &nbsp;|&nbsp; Sent to: ${l.email}</div>
+  `;
+  document.getElementById('ep-status').textContent = l.emailOpened ? '✅ Opened' : '📬 Delivered';
+  document.getElementById('ep-link').textContent = l.linkClicked ? '✅ Clicked' : '🔗 Not clicked';
+}
+
+function simulateOpen() {
+  const id = document.getElementById('email-select').value;
+  const l = leads.find(x=>x.id===id);
+  if (!l) { toast('Select a lead first','err'); return; }
+  if (l.emailOpened) { toast('Already marked as opened'); return; }
+  l.emailOpened=true;
+  logActivity('Email opened by '+l.name, 'open');
+  persist(); updateHero(); renderEmail(); renderLeads();
+  toast('Open event tracked for '+l.name, 'ok');
+}
+
+function simulateClick() {
+  const id = document.getElementById('email-select').value;
+  const l = leads.find(x=>x.id===id);
+  if (!l) { toast('Select a lead first','err'); return; }
+  if (!l.emailOpened) { l.emailOpened=true; logActivity('Email opened by '+l.name,'open'); }
+  if (l.linkClicked) { toast('Link already tracked'); return; }
+  l.linkClicked=true;
+  logActivity('Link clicked by '+l.name, 'click');
+  persist(); updateHero(); renderEmail(); renderLeads();
+  toast('Click tracked → redirecting to destination', 'ok');
+}
+
+function clearAll() {
+  if (!confirm('Clear all leads and activity? This cannot be undone.')) return;
+  leads=[]; activity=[]; persist(); updateHero();
+  renderLeads(); renderDashboard();
+  toast('All data cleared');
+}
+
+function renderDashboard() {
+  const total=leads.length, sent=leads.filter(l=>l.emailSent).length;
+  const opened=leads.filter(l=>l.emailOpened).length, clicked=leads.filter(l=>l.linkClicked).length;
+  const oRate=sent?Math.round(opened/sent*100):0, cRate=sent?Math.round(clicked/sent*100):0;
+  document.getElementById('d-total').textContent=total;
+  document.getElementById('d-sent').textContent=sent;
+  document.getElementById('d-opened').textContent=opened;
+  document.getElementById('d-clicked').textContent=clicked;
+  document.getElementById('d-openrate').textContent=oRate+'%';
+  document.getElementById('d-clickrate').textContent=cRate+'%';
+  document.getElementById('d-openbar').style.width=oRate+'%';
+  document.getElementById('d-clickbar').style.width=cRate+'%';
+  document.getElementById('d-opentxt').textContent=opened+' of '+sent+' emails opened';
+  document.getElementById('d-clicktxt').textContent=clicked+' of '+sent+' links clicked';
+
+  const chartEl=document.getElementById('d-chart');
+  if (!total) {
+    chartEl.innerHTML=`<div class="empty-state" style="padding:1.5rem"><div class="empty-icon"><i class="ti ti-chart-bar" aria-hidden="true"></i></div><div class="empty-sub">No data yet.</div></div>`;
+  } else {
+    chartEl.innerHTML=[
+      {label:'Sent',val:sent,color:'linear-gradient(90deg,#1e3a5f,#2d6a9f)'},
+      {label:'Opened',val:opened,color:'linear-gradient(90deg,#065f46,#1d9e75)'},
+      {label:'Clicked',val:clicked,color:'linear-gradient(90deg,#92400e,#f59e0b)'},
+    ].map(r=>`<div class="chart-row">
+      <span class="chart-lbl">${r.label}</span>
+      <div class="chart-outer"><div class="chart-inner" style="width:${Math.round(r.val/total*100)}%;background:${r.color}"></div></div>
+      <span class="chart-val">${r.val}</span>
+    </div>`).join('');
+  }
+
+  const actEl=document.getElementById('d-activity');
+  if (!activity.length) {
+    actEl.innerHTML=`<div class="empty-state" style="padding:1.5rem"><div class="empty-icon"><i class="ti ti-activity" aria-hidden="true"></i></div><div class="empty-sub">No activity yet.</div></div>`;
+  } else {
+    const cfg={user:{cls:'act-blue',icon:'ti-user-plus'},open:{cls:'act-green',icon:'ti-mail-opened'},click:{cls:'act-amber',icon:'ti-external-link'}};
+    actEl.innerHTML=activity.map(a=>{
+      const c=cfg[a.type]||{cls:'act-blue',icon:'ti-bell'};
+      return `<div class="activity-item">
+        <div class="act-dot ${c.cls}"><i class="ti ${c.icon}" aria-hidden="true"></i></div>
+        <div><div class="act-msg">${a.msg}</div><div class="act-time">${new Date(a.ts).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</div></div>
+      </div>`;
+    }).join('');
+  }
+}
+
+boot();
+</script>
